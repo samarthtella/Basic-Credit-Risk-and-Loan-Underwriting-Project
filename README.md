@@ -24,3 +24,6 @@ Tools and Methods Used:
 4. Data and Benchmark Sources
 - Credit Risk Dataset by Lao Tse (Kaggle) https://www.kaggle.com/datasets/laotse/credit-risk-dataset
 - What is a Good Debt-to-Income Ratio? (Wells Fargo) https://www.wellsfargo.com/goals-credit/smarter-credit/credit-101/debt-to-income-ratio/understanding-dti/
+
+
+THANK YOU FOR READING IF YOU MADE IT THIS FAR! Please let me know any improvements or comments or even suggestions as i am always striving to get better :D
