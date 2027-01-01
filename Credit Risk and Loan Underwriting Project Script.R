@@ -72,11 +72,12 @@ summary(riskmodel)
 
 exp(coef(riskmodel))
 
-#Our model shows that debt to income (loan_percent_income) and interest rate (loan_int_rate) are the biggest drivers of loan default
+#Our model shows that loan to income (loan_percent_income) and interest rate (loan_int_rate) are the biggest drivers of loan default
 
 #--Simulating a policy being implemented based on Wells Fargo's "good" DTI
-#Lets see what would happen of the bank introduced a new rule, where they reject any DTI(debt to income) ratio over 35% (Considered a "Good" ratio in the Wells Fargo DTI ratio)
-#Figure of 35% obtained at wellsfargo.com/goals-credit/smarter-credit/credit-101/debt-to-income-ratio/understanding-dti/
+#Lets see what would happen if the bank rejected any loan larger than 35% of the borrower's annual income
+#35% is a starting point borrowed from Wells Fargo's DTI guidance. DTI counts total debt payments, loan_percent_income does not, so this is not a DTI guideline
+#you can find it at wellsfargo.com/goals-credit/smarter-credit/credit-101/debt-to-income-ratio/understanding-dti/
 
 #Baseline before policy:
 baseline <- cleanloan %>% 
@@ -88,9 +89,9 @@ baseline <- cleanloan %>%
 
 print(baseline)
 
-#Simulating turning away DTI borrowers higher than 35%
+#Simulating turning away borrowers with higher than 35% loan to income ratio
 newpolicy<- cleanloan %>%
-  mutate(loaneligibility = ifelse(loan_percent_income > 0.35, "Rejected (due to High DTI)", "Approved!")) %>%
+  mutate(loaneligibility = ifelse(loan_percent_income > 0.35, "Rejected (due to High Loan to Income)", "Approved!")) %>%
   group_by(loaneligibility) %>%
   summarize( 
     loancount = n(),
